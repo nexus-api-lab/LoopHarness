@@ -2,7 +2,7 @@
 
 _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（正は loop-log.jsonl）。_
 
-## loop-0001  ✅ pass
+## loop-0001  ✅ pass  ⏱ 1s
 
 - 🎯 なぜ: CLAUDE.md が前提にする記憶の背骨を用意しループを開始可能にする
 - 🛠 何をする: docs/ の状態管理ファイル5種と git を初期化
@@ -15,7 +15,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 6 files +441。実行コード無しのため自動テストは無し
 
-## loop-0002  ✅ pass
+## loop-0002  ✅ pass  ⏱ 1s
 
 - 🎯 なぜ: ループの経路を後から再構築・監査できるようにする
 - 🛠 何をする: event-sourced ロガー(declare/step/result→JSONL→trajectory.md)を作る
@@ -29,7 +29,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 13 passed in 0.32s。ロガー自身でこの経路を記録(dogfooding)
 
-## loop-0003  ✅ pass
+## loop-0003  ✅ pass  ⏱ 1m 13s
 
 - 🎯 なぜ: 作業したのに経路を記録し忘れる事故を仕組みで防ぐ
 - 🛠 何をする: git status を見てコード変更ありかつ loop-log 未更新なら Stop 時に促す hook
@@ -43,7 +43,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 全23テスト緑。hook の exit2(促し)/exit0(抑止)を実機確認
 
-## loop-0004  ✅ pass
+## loop-0004  ✅ pass  ⏱ 1m 12s
 
 - 🎯 なぜ: コピーして新プロジェクトを即ループ開始できるテンプレ初期化を用意する
 - 🛠 何をする: tools/loop_init.py で docs/ 状態を再生成し loop-log を空に。CLAUDE.md を純化
@@ -57,7 +57,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 全32テスト緑。init/安全策(--force)を tmp で実機確認
 
-## loop-0005  ✅ pass
+## loop-0005  ✅ pass  ⏱ 1m 9s
 
 - 🎯 なぜ: 繰り返す手順を CLAUDE.md から分離し再利用可能な skill にする
 - 🛠 何をする: triage-loop/fix-small-issue/verify-loop/write-loop-log の SKILL.md と構造テスト
@@ -70,7 +70,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 全38テスト緑。4 skill が必須frontmatterを保持
 
-## loop-0006  ✅ pass
+## loop-0006  ✅ pass  ⏱ 55s
 
 - 🎯 なぜ: テンプレの使い方を明文化し誰でもループ開発を始められるようにする
 - 🛠 何をする: README.md 作成、architecture.md 更新、README参照パスの整合テスト
@@ -84,7 +84,7 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 ### 結果
 ✅ pass — 全41テスト緑。テンプレ一式(init+skills+README)完成
 
-## loop-0007  ✅ pass
+## loop-0007  ✅ pass  ⏱ 0s
 
 - 🎯 なぜ: python3-only環境で trajectory のbannerコマンドが動くようにする
 - 🛠 何をする: render banner の python を python3 に修正し回帰テスト追加
@@ -95,3 +95,24 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 
 ### 結果
 ✅ pass — 全42テスト緑。verifier指摘を反映
+
+## loop-0008  ✅ pass  ⏱ 2m 22s
+
+- 🎯 なぜ: 経路を どのファイルを・どう検証して・どれだけかけたか まで監査可能にする
+- 🛠 何をする: cmd/files イベント追加と所要時間算出、render を拡張（後方互換）
+- ✅ 完了条件: pytest green かつ既存ループの trajectory も壊さず再生成できる
+
+### 手順
+1. LoopView/append/fold/render を cmd・files・所要時間対応に拡張 — 経路の監査情報を増やす。後方互換を保つ  _2026-06-20T05:40:16+00:00_
+2. subparser dest と --cmd の衝突バグを修正 — cmd サブコマンドが dispatch されない不具合  _2026-06-20T05:40:17+00:00_
+
+### 検証
+- ✅ `python3 -m pytest -q` (exit 0)
+
+### 変更ファイル
+- docs/loops/loop-log.jsonl
+- tests/test_loop_logger.py
+- tools/loop_logger.py
+
+### 結果
+✅ pass — 全48テスト緑。新機能(cmd/files/所要時間)を本ループで実証

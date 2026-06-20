@@ -6,8 +6,8 @@
 
 - リポジトリ: **ループ駆動開発テンプレート一式が完成**（init + skills + README + 経路ロガー + hook）
 - 目的: Loopエンジニアリングの検証場 兼 再利用テンプレ（詳細は `README.md` / `CLAUDE.md`）
-- 直近ループ: `loop-0006` — README とテンプレ運用ドキュメント
-- テスト: `python3 -m pytest -q` → 41 passed
+- 直近ループ: `loop-0008` — ロガー拡張（検証コマンド/変更ファイル/所要時間）
+- テスト: `python3 -m pytest -q` → 48 passed
 
 ## ロガーの使い方（重要）
 
@@ -16,6 +16,8 @@
 ```
 python3 tools/loop_logger.py declare --loop <id> --purpose <なぜ> --intent <何を> --done <完了条件>
 python3 tools/loop_logger.py step    --loop <id> --action <した事> --why <理由>
+python3 tools/loop_logger.py cmd     --loop <id> --cmd "python3 -m pytest -q" --code 0
+python3 tools/loop_logger.py files   --loop <id> --from-git
 python3 tools/loop_logger.py result  --loop <id> --status pass|fail --note <補足>
 python3 tools/loop_logger.py render   # docs/loops/trajectory.md を再生成
 ```

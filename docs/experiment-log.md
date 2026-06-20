@@ -73,3 +73,15 @@
 - 実行コマンド: `pytest -q`（41 passed）
 - 結果: 成功 / 残るリスク: テンプレ運用は未だ「このリポジトリ自身」でしか試していない（別フォルダでの実コピー検証が未）
 - 次に推奨するループ: 別フォルダへコピー→loop_init→最初の実装ループ、で End-to-End 検証 / verifier subagent 導入 / ロガーに変更ファイル欄追加
+
+## loop-0008 / 2026-06-20 — ロガー拡張（検証コマンド/変更ファイル/所要時間）
+
+- タスクの出所: ユーザー「B ロガー拡張」→ A+B+C 選択
+- 完了条件: pytest green かつ既存ループの trajectory も壊さず再生成できる
+- ブランチ: `loop/logger-extend`
+- 変更ファイル: `tools/loop_logger.py`, `tests/test_loop_logger.py`
+- 実行コマンド: `python3 -m pytest -q`（48 passed）, ロガー新コマンド(cmd/files --from-git)で dogfooding
+- 結果: 成功
+- 失敗した試行: subparser dest と `--cmd` の衝突で cmd が dispatch されず → flag dest を `cmdline` に分離して解消（テストが検出）
+- 残るリスク: `files --from-git` は loop-log.jsonl 自体も拾う（軽微なノイズ。将来 docs/loops を除外可） / 所要時間は declare〜result の壁時計で、中断時間も含む
+- 次に推奨するループ: A) End-to-End 通し検証 / D) git連携＋サマリーヘッダ / files 自動取得から docs/loops を除外
