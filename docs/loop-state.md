@@ -5,7 +5,7 @@
 ## 現在の状態
 
 - リポジトリ: **ループ駆動開発テンプレート一式が完成**（init + skills + README + 経路ロガー + hook）
-- 目的: Loopエンジニアリングの検証場 兼 再利用テンプレ（詳細は `README.md` / `CLAUDE.md`）
+- 目的: LoopHarness — ループ駆動開発の再利用テンプレ（詳細は `README.md` / `CLAUDE.md`）
 - 直近ループ: `loop-0009` — End-to-End テンプレ検証（再実行可能なE2Eテスト）
 - テスト: `python3 -m pytest -q` → 50 passed
 
