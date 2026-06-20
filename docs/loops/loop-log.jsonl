@@ -41,3 +41,9 @@
 {"ts": "2026-06-20T08:01:43+00:00", "loop": "loop-0009", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
 {"ts": "2026-06-20T08:01:43+00:00", "loop": "loop-0009", "kind": "files", "paths": ["docs/loops/loop-log.jsonl", "tests/test_e2e_template.py"]}
 {"ts": "2026-06-20T08:01:44+00:00", "loop": "loop-0009", "kind": "result", "status": "pass", "note": "E2E 2テスト+全50 passed。コピー機構が自己完結して動作"}
+{"ts": "2026-06-20T09:39:12+00:00", "loop": "loop-0010", "kind": "declare", "purpose": "テンプレ利用者が迷わず使えるよう README の使い方を完全化する", "intent": "cmd/files コマンドと『完全な1ループ』実例を README に追記", "done": "pytest(docs整合) green かつ README に新コマンドと実例が載る"}
+{"ts": "2026-06-20T09:40:01+00:00", "loop": "loop-0010", "kind": "step", "action": "README: ループの回し方に cmd/files を追加、完全な1ループ実例(2048)を追記", "why": "利用者が新コマンドと実運用の流れを迷わず使えるように"}
+{"ts": "2026-06-20T09:40:02+00:00", "loop": "loop-0010", "kind": "step", "action": "README: コピー後も動く保証(E2Eテスト)の項を追記", "why": "テンプレの信頼性を明文化"}
+{"ts": "2026-06-20T09:40:02+00:00", "loop": "loop-0010", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
+{"ts": "2026-06-20T09:40:02+00:00", "loop": "loop-0010", "kind": "files", "paths": ["README.md", "docs/loops/loop-log.jsonl"]}
+{"ts": "2026-06-20T09:40:03+00:00", "loop": "loop-0010", "kind": "result", "status": "pass", "note": "全50テスト緑(docs整合含む)。READMEに新コマンド・実例・E2E保証を記載"}
