@@ -156,3 +156,24 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 
 ### 結果
 ✅ pass — 全50テスト緑(docs整合含む)。READMEに新コマンド・実例・E2E保証を記載
+
+## loop-0011  ✅ pass  ⏱ 57s
+
+- 🎯 なぜ: プロジェクト名を LoopHarness に統一し正体を一目で分かるようにする
+- 🛠 何をする: 名前としての Loop を LoopHarness に、方法論表記は ループ に統一
+- ✅ 完了条件: pytest green かつ project-name の bare Loop が消える
+
+### 手順
+1. README/CLAUDE.md/loop-state の project-name Loop を LoopHarness に、方法論表記をループに統一 — プロジェクトの正体を一目で分かるようにする  _2026-06-20T23:15:52+00:00_
+
+### 検証
+- ✅ `python3 -m pytest -q` (exit 0)
+
+### 変更ファイル
+- CLAUDE.md
+- README.md
+- docs/loop-state.md
+- docs/loops/loop-log.jsonl
+
+### 結果
+✅ pass — 全50テスト緑。bare project-name Loop を一掃(コード識別子LoopView/総称見出しは維持)

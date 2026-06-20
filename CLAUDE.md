@@ -19,7 +19,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## プロジェクトの目的
 
-このリポジトリは、Claude CodeでLoopエンジニアリングを検証するための実験場である。
+このリポジトリは **LoopHarness**。Claude Code でループ駆動開発を回すための再利用テンプレートである。
 
 目的は、単にソフトウェアを作ることではない。
 目的は、エージェントが自律的に改善を回せる反復ループを設計・観察・改善することである。

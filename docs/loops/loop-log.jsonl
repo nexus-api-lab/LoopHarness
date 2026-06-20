@@ -47,3 +47,8 @@
 {"ts": "2026-06-20T09:40:02+00:00", "loop": "loop-0010", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
 {"ts": "2026-06-20T09:40:02+00:00", "loop": "loop-0010", "kind": "files", "paths": ["README.md", "docs/loops/loop-log.jsonl"]}
 {"ts": "2026-06-20T09:40:03+00:00", "loop": "loop-0010", "kind": "result", "status": "pass", "note": "全50テスト緑(docs整合含む)。READMEに新コマンド・実例・E2E保証を記載"}
+{"ts": "2026-06-20T23:14:56+00:00", "loop": "loop-0011", "kind": "declare", "purpose": "プロジェクト名を LoopHarness に統一し正体を一目で分かるようにする", "intent": "名前としての Loop を LoopHarness に、方法論表記は ループ に統一", "done": "pytest green かつ project-name の bare Loop が消える"}
+{"ts": "2026-06-20T23:15:52+00:00", "loop": "loop-0011", "kind": "step", "action": "README/CLAUDE.md/loop-state の project-name Loop を LoopHarness に、方法論表記をループに統一", "why": "プロジェクトの正体を一目で分かるようにする"}
+{"ts": "2026-06-20T23:15:52+00:00", "loop": "loop-0011", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
+{"ts": "2026-06-20T23:15:53+00:00", "loop": "loop-0011", "kind": "files", "paths": ["CLAUDE.md", "README.md", "docs/loop-state.md", "docs/loops/loop-log.jsonl"]}
+{"ts": "2026-06-20T23:15:53+00:00", "loop": "loop-0011", "kind": "result", "status": "pass", "note": "全50テスト緑。bare project-name Loop を一掃(コード識別子LoopView/総称見出しは維持)"}
