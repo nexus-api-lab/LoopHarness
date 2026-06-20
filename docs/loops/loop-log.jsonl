@@ -35,3 +35,9 @@
 {"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
 {"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "files", "paths": ["docs/loops/loop-log.jsonl", "tests/test_loop_logger.py", "tools/loop_logger.py"]}
 {"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "result", "status": "pass", "note": "全48テスト緑。新機能(cmd/files/所要時間)を本ループで実証"}
+{"ts": "2026-06-20T08:00:53+00:00", "loop": "loop-0009", "kind": "declare", "purpose": "テンプレが別フォルダにコピーしても実際にループが回ることを保証する", "intent": "機構をtmpにコピー→loop_init→ロガー1周→hook を subprocess で通す再実行可能なE2Eテスト", "done": "E2Eテストが green（init/logger/hook がコピー先で正しく動く）"}
+{"ts": "2026-06-20T08:01:42+00:00", "loop": "loop-0009", "kind": "step", "action": "tests/test_e2e_template.py 作成（機構をtmpにコピー→init→ロガー1周→hook→安全策を subprocess で検証）", "why": "再実行可能な形でテンプレ動作を保証"}
+{"ts": "2026-06-20T08:01:43+00:00", "loop": "loop-0009", "kind": "step", "action": "コピー先での pytest 再帰実行は避け各ツールを実コマンドで検証", "why": "E2E自身を呼び戻す無限再帰を防ぐ"}
+{"ts": "2026-06-20T08:01:43+00:00", "loop": "loop-0009", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
+{"ts": "2026-06-20T08:01:43+00:00", "loop": "loop-0009", "kind": "files", "paths": ["docs/loops/loop-log.jsonl", "tests/test_e2e_template.py"]}
+{"ts": "2026-06-20T08:01:44+00:00", "loop": "loop-0009", "kind": "result", "status": "pass", "note": "E2E 2テスト+全50 passed。コピー機構が自己完結して動作"}

@@ -6,8 +6,8 @@
 
 - リポジトリ: **ループ駆動開発テンプレート一式が完成**（init + skills + README + 経路ロガー + hook）
 - 目的: Loopエンジニアリングの検証場 兼 再利用テンプレ（詳細は `README.md` / `CLAUDE.md`）
-- 直近ループ: `loop-0008` — ロガー拡張（検証コマンド/変更ファイル/所要時間）
-- テスト: `python3 -m pytest -q` → 48 passed
+- 直近ループ: `loop-0009` — End-to-End テンプレ検証（再実行可能なE2Eテスト）
+- テスト: `python3 -m pytest -q` → 50 passed
 
 ## ロガーの使い方（重要）
 

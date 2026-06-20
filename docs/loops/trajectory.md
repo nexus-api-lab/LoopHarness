@@ -116,3 +116,23 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 
 ### 結果
 ✅ pass — 全48テスト緑。新機能(cmd/files/所要時間)を本ループで実証
+
+## loop-0009  ✅ pass  ⏱ 51s
+
+- 🎯 なぜ: テンプレが別フォルダにコピーしても実際にループが回ることを保証する
+- 🛠 何をする: 機構をtmpにコピー→loop_init→ロガー1周→hook を subprocess で通す再実行可能なE2Eテスト
+- ✅ 完了条件: E2Eテストが green（init/logger/hook がコピー先で正しく動く）
+
+### 手順
+1. tests/test_e2e_template.py 作成（機構をtmpにコピー→init→ロガー1周→hook→安全策を subprocess で検証） — 再実行可能な形でテンプレ動作を保証  _2026-06-20T08:01:42+00:00_
+2. コピー先での pytest 再帰実行は避け各ツールを実コマンドで検証 — E2E自身を呼び戻す無限再帰を防ぐ  _2026-06-20T08:01:43+00:00_
+
+### 検証
+- ✅ `python3 -m pytest -q` (exit 0)
+
+### 変更ファイル
+- docs/loops/loop-log.jsonl
+- tests/test_e2e_template.py
+
+### 結果
+✅ pass — E2E 2テスト+全50 passed。コピー機構が自己完結して動作
