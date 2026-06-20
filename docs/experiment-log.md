@@ -85,3 +85,15 @@
 - 失敗した試行: subparser dest と `--cmd` の衝突で cmd が dispatch されず → flag dest を `cmdline` に分離して解消（テストが検出）
 - 残るリスク: `files --from-git` は loop-log.jsonl 自体も拾う（軽微なノイズ。将来 docs/loops を除外可） / 所要時間は declare〜result の壁時計で、中断時間も含む
 - 次に推奨するループ: A) End-to-End 通し検証 / D) git連携＋サマリーヘッダ / files 自動取得から docs/loops を除外
+
+## loop-0009 / 2026-06-20 — End-to-End テンプレ検証
+
+- タスクの出所: ユーザー「A End-to-End 通し検証」
+- 完了条件: E2Eテストが green（init/logger/hook がコピー先で動く）
+- ブランチ: `loop/e2e-verify`
+- 変更ファイル: `tests/test_e2e_template.py`
+- 実行コマンド: `python3 -m pytest -q`（50 passed。うち E2E 2件）
+- 結果: 成功
+- 失敗した試行: なし（コピー先での pytest 再帰実行は設計上回避）
+- 残るリスク: E2E はメタ機構の動作のみ検証。コピー先で「実プロダクトのテスト群が通るか」は未検証（テンプレ利用者の責任範囲）
+- 次に推奨するループ: D) git連携＋サマリーヘッダ / files 自動取得から docs/loops 除外 / 実プロダクトを1つ載せてループ実演
