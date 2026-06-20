@@ -29,3 +29,9 @@
 {"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "declare", "purpose": "python3-only環境で trajectory のbannerコマンドが動くようにする", "intent": "render banner の python を python3 に修正し回帰テスト追加", "done": "pytest green かつ banner が python3"}
 {"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "step", "action": "loop_logger.render の banner を python3 に修正、回帰テスト追加", "why": "verify-loop が指摘したcopy-paste不整合の解消"}
 {"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "result", "status": "pass", "note": "全42テスト緑。verifier指摘を反映"}
+{"ts": "2026-06-20T05:37:55+00:00", "loop": "loop-0008", "kind": "declare", "purpose": "経路を どのファイルを・どう検証して・どれだけかけたか まで監査可能にする", "intent": "cmd/files イベント追加と所要時間算出、render を拡張（後方互換）", "done": "pytest green かつ既存ループの trajectory も壊さず再生成できる"}
+{"ts": "2026-06-20T05:40:16+00:00", "loop": "loop-0008", "kind": "step", "action": "LoopView/append/fold/render を cmd・files・所要時間対応に拡張", "why": "経路の監査情報を増やす。後方互換を保つ"}
+{"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "step", "action": "subparser dest と --cmd の衝突バグを修正", "why": "cmd サブコマンドが dispatch されない不具合"}
+{"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "cmd", "cmd": "python3 -m pytest -q", "code": 0}
+{"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "files", "paths": ["docs/loops/loop-log.jsonl", "tests/test_loop_logger.py", "tools/loop_logger.py"]}
+{"ts": "2026-06-20T05:40:17+00:00", "loop": "loop-0008", "kind": "result", "status": "pass", "note": "全48テスト緑。新機能(cmd/files/所要時間)を本ループで実証"}

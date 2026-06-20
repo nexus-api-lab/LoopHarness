@@ -16,6 +16,13 @@ python3 tools/loop_logger.py declare --loop <id> --purpose <なぜ> --intent <�
 # 作業中: 手順を1つずつ（した事 + 理由）
 python3 tools/loop_logger.py step --loop <id> --action <した事> --why <理由>
 
+# 検証: 実行コマンドと終了コード
+python3 tools/loop_logger.py cmd --loop <id> --cmd "python3 -m pytest -q" --code 0
+
+# 変更ファイル（明示 or git から自動取得）
+python3 tools/loop_logger.py files --loop <id> --paths a.py b.py
+python3 tools/loop_logger.py files --loop <id> --from-git
+
 # 完了: 結果
 python3 tools/loop_logger.py result --loop <id> --status pass|fail --note <補足>
 

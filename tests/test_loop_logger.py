@@ -116,6 +116,76 @@ def test_render_to_file_roundtrips(tmp_path):
     assert "## l" in text
 
 
+def test_cmd_event_requires_int_code(tmp_path):
+    log = tmp_path / "log.jsonl"
+    with pytest.raises(ValueError):
+        ll.append_event(log, "l", "cmd", cmd="pytest", code="zero")
+    # code=0（偽値）でも int なので通る
+    ll.append_event(log, "l", "cmd", cmd="pytest", code=0)
+    assert ll.read_events(log)[0]["code"] == 0
+
+
+def test_files_dedupe_preserves_order():
+    events = [
+        {"loop": "l", "kind": "files", "paths": ["a.py", "b.py"]},
+        {"loop": "l", "kind": "files", "paths": ["b.py", "c.py"]},
+    ]
+    assert ll.fold(events)[0].files == ["a.py", "b.py", "c.py"]
+
+
+def test_fold_captures_commands_and_timestamps():
+    events = [
+        {"loop": "l", "kind": "declare", "ts": "2026-06-20T00:00:00+00:00", "purpose": "p"},
+        {"loop": "l", "kind": "cmd", "cmd": "pytest -q", "code": 0},
+        {"loop": "l", "kind": "cmd", "cmd": "mypy", "code": 1},
+        {"loop": "l", "kind": "result", "ts": "2026-06-20T00:02:00+00:00", "status": "pass"},
+    ]
+    v = ll.fold(events)[0]
+    assert [c["cmd"] for c in v.commands] == ["pytest -q", "mypy"]
+    assert v.declare_ts == "2026-06-20T00:00:00+00:00"
+    assert v.result_ts == "2026-06-20T00:02:00+00:00"
+
+
+def test_format_duration_cases():
+    assert ll.format_duration(None, "x") is None
+    assert ll.format_duration("bad", "also-bad") is None
+    base = "2026-06-20T00:00:00+00:00"
+    assert ll.format_duration(base, "2026-06-20T00:00:45+00:00") == "45s"
+    assert ll.format_duration(base, "2026-06-20T00:02:05+00:00") == "2m 5s"
+    assert ll.format_duration(base, "2026-06-20T01:30:00+00:00") == "1h 30m"
+    # 逆順は None
+    assert ll.format_duration("2026-06-20T01:00:00+00:00", base) is None
+
+
+def test_render_shows_verification_files_and_duration():
+    events = [
+        {"loop": "loop-x", "kind": "declare", "ts": "2026-06-20T00:00:00+00:00",
+         "purpose": "p", "intent": "i", "done": "d"},
+        {"loop": "loop-x", "kind": "cmd", "cmd": "pytest -q", "code": 0},
+        {"loop": "loop-x", "kind": "cmd", "cmd": "mypy", "code": 1},
+        {"loop": "loop-x", "kind": "files", "paths": ["tools/loop_logger.py"]},
+        {"loop": "loop-x", "kind": "result", "ts": "2026-06-20T00:01:30+00:00",
+         "status": "pass", "note": "ok"},
+    ]
+    md = ll.render_markdown(events)
+    assert "⏱ 1m 30s" in md
+    assert "### 検証" in md
+    assert "- ✅ `pytest -q` (exit 0)" in md
+    assert "- ❌ `mypy` (exit 1)" in md
+    assert "### 変更ファイル" in md
+    assert "- tools/loop_logger.py" in md
+
+
+def test_cli_cmd_and_files(tmp_path, capsys):
+    log = tmp_path / "log.jsonl"
+    ll.main(["--log", str(log), "cmd", "--loop", "l", "--cmd", "pytest -q", "--code", "0"])
+    ll.main(["--log", str(log), "files", "--loop", "l", "--paths", "a.py", "b.py"])
+    events = ll.read_events(log)
+    assert events[0] == {"ts": events[0]["ts"], "loop": "l", "kind": "cmd",
+                         "cmd": "pytest -q", "code": 0}
+    assert events[1]["paths"] == ["a.py", "b.py"]
+
+
 def test_cli_full_flow(tmp_path, capsys):
     log = tmp_path / "log.jsonl"
     out = tmp_path / "trajectory.md"
