@@ -1,0 +1,31 @@
+{"ts": "2026-06-20T05:03:48+00:00", "loop": "loop-0001", "kind": "declare", "purpose": "CLAUDE.md が前提にする記憶の背骨を用意しループを開始可能にする", "intent": "docs/ の状態管理ファイル5種と git を初期化", "done": "5ファイルと git が存在し CLAUDE.md に bootstrap note がある"}
+{"ts": "2026-06-20T05:03:48+00:00", "loop": "loop-0001", "kind": "step", "action": "git init + ブランチ loop/bootstrap-state", "why": "ループは分離した差分で行う規約のため"}
+{"ts": "2026-06-20T05:03:49+00:00", "loop": "loop-0001", "kind": "step", "action": "docs/ に5ファイル作成、CLAUDE.md に現状ノート追記", "why": "発見段階が状態ファイル読込から始まるため"}
+{"ts": "2026-06-20T05:03:49+00:00", "loop": "loop-0001", "kind": "result", "status": "pass", "note": "6 files +441。実行コード無しのため自動テストは無し"}
+{"ts": "2026-06-20T05:03:49+00:00", "loop": "loop-0002", "kind": "declare", "purpose": "ループの経路を後から再構築・監査できるようにする", "intent": "event-sourced ロガー(declare/step/result→JSONL→trajectory.md)を作る", "done": "pytest green かつ trajectory.md が生成できる"}
+{"ts": "2026-06-20T05:03:49+00:00", "loop": "loop-0002", "kind": "step", "action": "tools/loop_logger.py 実装（イベントソース型）", "why": "イベントを書き換えず畳んで表示すれば経路が改ざんなく残る"}
+{"ts": "2026-06-20T05:03:49+00:00", "loop": "loop-0002", "kind": "step", "action": "tests/test_loop_logger.py で13ケース", "why": "作る役と確かめる役を分け自己検証する"}
+{"ts": "2026-06-20T05:03:50+00:00", "loop": "loop-0002", "kind": "step", "action": "pytest 実行 → 13 passed", "why": "完了条件の検証"}
+{"ts": "2026-06-20T05:03:50+00:00", "loop": "loop-0002", "kind": "result", "status": "pass", "note": "13 passed in 0.32s。ロガー自身でこの経路を記録(dogfooding)"}
+{"ts": "2026-06-20T05:06:36+00:00", "loop": "loop-0003", "kind": "declare", "purpose": "作業したのに経路を記録し忘れる事故を仕組みで防ぐ", "intent": "git status を見てコード変更ありかつ loop-log 未更新なら Stop 時に促す hook", "done": "判定の pytest green かつ .claude/settings.json に Stop hook 登録"}
+{"ts": "2026-06-20T05:07:48+00:00", "loop": "loop-0003", "kind": "step", "action": "tools/loop_guard.py（純関数 evaluate）+ .claude/hooks/loop_log_reminder.py 実装", "why": "判定をテスト可能にし hook 本体は薄く保つ"}
+{"ts": "2026-06-20T05:07:49+00:00", "loop": "loop-0003", "kind": "step", "action": "tests/test_loop_guard.py で10ケース", "why": "パース・閾値・二重ブロック防止を自己検証"}
+{"ts": "2026-06-20T05:07:49+00:00", "loop": "loop-0003", "kind": "step", "action": ".claude/settings.json に Stop hook 登録、exit2/exit0 両経路を確認", "why": "完了条件の検証"}
+{"ts": "2026-06-20T05:07:49+00:00", "loop": "loop-0003", "kind": "result", "status": "pass", "note": "全23テスト緑。hook の exit2(促し)/exit0(抑止)を実機確認"}
+{"ts": "2026-06-20T05:22:56+00:00", "loop": "loop-0004", "kind": "declare", "purpose": "コピーして新プロジェクトを即ループ開始できるテンプレ初期化を用意する", "intent": "tools/loop_init.py で docs/ 状態を再生成し loop-log を空に。CLAUDE.md を純化", "done": "pytest green。既存ループ履歴は --force 無しで破壊しない"}
+{"ts": "2026-06-20T05:24:08+00:00", "loop": "loop-0004", "kind": "step", "action": "tools/loop_init.py 実装（scaffold純関数+write_scaffold+CLI）", "why": "状態再生成をテスト可能にし機構は触らない設計"}
+{"ts": "2026-06-20T05:24:08+00:00", "loop": "loop-0004", "kind": "step", "action": "CLAUDE.md からプロジェクト固有記述を除去しテンプレ純化", "why": "プロジェクト状態は loop-state.md を単一の正にする"}
+{"ts": "2026-06-20T05:24:08+00:00", "loop": "loop-0004", "kind": "step", "action": "tests/test_loop_init.py 8ケース + tmpで実機確認", "why": "完了条件の検証。本repo履歴は破壊しない"}
+{"ts": "2026-06-20T05:24:08+00:00", "loop": "loop-0004", "kind": "result", "status": "pass", "note": "全32テスト緑。init/安全策(--force)を tmp で実機確認"}
+{"ts": "2026-06-20T05:24:25+00:00", "loop": "loop-0005", "kind": "declare", "purpose": "繰り返す手順を CLAUDE.md から分離し再利用可能な skill にする", "intent": "triage-loop/fix-small-issue/verify-loop/write-loop-log の SKILL.md と構造テスト", "done": "4 skill が存在し、全SKILL.mdが必須frontmatterを持つ pytest が green"}
+{"ts": "2026-06-20T05:25:34+00:00", "loop": "loop-0005", "kind": "step", "action": "4 SKILL.md 作成（triage/fix/verify/write-loop-log）", "why": "繰り返す手順を分離し実ツールに紐づける"}
+{"ts": "2026-06-20T05:25:34+00:00", "loop": "loop-0005", "kind": "step", "action": "tests/test_skills.py で frontmatter とディレクトリ名一致を検証", "why": "skill 構造の自己検証"}
+{"ts": "2026-06-20T05:25:34+00:00", "loop": "loop-0005", "kind": "result", "status": "pass", "note": "全38テスト緑。4 skill が必須frontmatterを保持"}
+{"ts": "2026-06-20T05:25:45+00:00", "loop": "loop-0006", "kind": "declare", "purpose": "テンプレの使い方を明文化し誰でもループ開発を始められるようにする", "intent": "README.md 作成、architecture.md 更新、README参照パスの整合テスト", "done": "README 存在かつ参照ツールパス実在テストが green"}
+{"ts": "2026-06-20T05:26:39+00:00", "loop": "loop-0006", "kind": "step", "action": "README.md 作成（テンプレ概要・新規開始手順・ループの回し方）", "why": "誰でもループ開発を始められるようにする"}
+{"ts": "2026-06-20T05:26:39+00:00", "loop": "loop-0006", "kind": "step", "action": "docs/architecture.md をテンプレ構成に更新", "why": "機構/状態の分離とデータフローを明文化"}
+{"ts": "2026-06-20T05:26:40+00:00", "loop": "loop-0006", "kind": "step", "action": "tests/test_docs_consistency.py で README 参照パスの実在を検証", "why": "ドキュメントのドリフトを防ぐ"}
+{"ts": "2026-06-20T05:26:40+00:00", "loop": "loop-0006", "kind": "result", "status": "pass", "note": "全41テスト緑。テンプレ一式(init+skills+README)完成"}
+{"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "declare", "purpose": "python3-only環境で trajectory のbannerコマンドが動くようにする", "intent": "render banner の python を python3 に修正し回帰テスト追加", "done": "pytest green かつ banner が python3"}
+{"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "step", "action": "loop_logger.render の banner を python3 に修正、回帰テスト追加", "why": "verify-loop が指摘したcopy-paste不整合の解消"}
+{"ts": "2026-06-20T05:29:12+00:00", "loop": "loop-0007", "kind": "result", "status": "pass", "note": "全42テスト緑。verifier指摘を反映"}

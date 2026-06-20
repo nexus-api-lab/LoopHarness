@@ -1,0 +1,97 @@
+# Loop Trajectory
+
+_自動生成: `python3 tools/loop_logger.py render`。手で編集しない（正は loop-log.jsonl）。_
+
+## loop-0001  ✅ pass
+
+- 🎯 なぜ: CLAUDE.md が前提にする記憶の背骨を用意しループを開始可能にする
+- 🛠 何をする: docs/ の状態管理ファイル5種と git を初期化
+- ✅ 完了条件: 5ファイルと git が存在し CLAUDE.md に bootstrap note がある
+
+### 手順
+1. git init + ブランチ loop/bootstrap-state — ループは分離した差分で行う規約のため  _2026-06-20T05:03:48+00:00_
+2. docs/ に5ファイル作成、CLAUDE.md に現状ノート追記 — 発見段階が状態ファイル読込から始まるため  _2026-06-20T05:03:49+00:00_
+
+### 結果
+✅ pass — 6 files +441。実行コード無しのため自動テストは無し
+
+## loop-0002  ✅ pass
+
+- 🎯 なぜ: ループの経路を後から再構築・監査できるようにする
+- 🛠 何をする: event-sourced ロガー(declare/step/result→JSONL→trajectory.md)を作る
+- ✅ 完了条件: pytest green かつ trajectory.md が生成できる
+
+### 手順
+1. tools/loop_logger.py 実装（イベントソース型） — イベントを書き換えず畳んで表示すれば経路が改ざんなく残る  _2026-06-20T05:03:49+00:00_
+2. tests/test_loop_logger.py で13ケース — 作る役と確かめる役を分け自己検証する  _2026-06-20T05:03:49+00:00_
+3. pytest 実行 → 13 passed — 完了条件の検証  _2026-06-20T05:03:50+00:00_
+
+### 結果
+✅ pass — 13 passed in 0.32s。ロガー自身でこの経路を記録(dogfooding)
+
+## loop-0003  ✅ pass
+
+- 🎯 なぜ: 作業したのに経路を記録し忘れる事故を仕組みで防ぐ
+- 🛠 何をする: git status を見てコード変更ありかつ loop-log 未更新なら Stop 時に促す hook
+- ✅ 完了条件: 判定の pytest green かつ .claude/settings.json に Stop hook 登録
+
+### 手順
+1. tools/loop_guard.py（純関数 evaluate）+ .claude/hooks/loop_log_reminder.py 実装 — 判定をテスト可能にし hook 本体は薄く保つ  _2026-06-20T05:07:48+00:00_
+2. tests/test_loop_guard.py で10ケース — パース・閾値・二重ブロック防止を自己検証  _2026-06-20T05:07:49+00:00_
+3. .claude/settings.json に Stop hook 登録、exit2/exit0 両経路を確認 — 完了条件の検証  _2026-06-20T05:07:49+00:00_
+
+### 結果
+✅ pass — 全23テスト緑。hook の exit2(促し)/exit0(抑止)を実機確認
+
+## loop-0004  ✅ pass
+
+- 🎯 なぜ: コピーして新プロジェクトを即ループ開始できるテンプレ初期化を用意する
+- 🛠 何をする: tools/loop_init.py で docs/ 状態を再生成し loop-log を空に。CLAUDE.md を純化
+- ✅ 完了条件: pytest green。既存ループ履歴は --force 無しで破壊しない
+
+### 手順
+1. tools/loop_init.py 実装（scaffold純関数+write_scaffold+CLI） — 状態再生成をテスト可能にし機構は触らない設計  _2026-06-20T05:24:08+00:00_
+2. CLAUDE.md からプロジェクト固有記述を除去しテンプレ純化 — プロジェクト状態は loop-state.md を単一の正にする  _2026-06-20T05:24:08+00:00_
+3. tests/test_loop_init.py 8ケース + tmpで実機確認 — 完了条件の検証。本repo履歴は破壊しない  _2026-06-20T05:24:08+00:00_
+
+### 結果
+✅ pass — 全32テスト緑。init/安全策(--force)を tmp で実機確認
+
+## loop-0005  ✅ pass
+
+- 🎯 なぜ: 繰り返す手順を CLAUDE.md から分離し再利用可能な skill にする
+- 🛠 何をする: triage-loop/fix-small-issue/verify-loop/write-loop-log の SKILL.md と構造テスト
+- ✅ 完了条件: 4 skill が存在し、全SKILL.mdが必須frontmatterを持つ pytest が green
+
+### 手順
+1. 4 SKILL.md 作成（triage/fix/verify/write-loop-log） — 繰り返す手順を分離し実ツールに紐づける  _2026-06-20T05:25:34+00:00_
+2. tests/test_skills.py で frontmatter とディレクトリ名一致を検証 — skill 構造の自己検証  _2026-06-20T05:25:34+00:00_
+
+### 結果
+✅ pass — 全38テスト緑。4 skill が必須frontmatterを保持
+
+## loop-0006  ✅ pass
+
+- 🎯 なぜ: テンプレの使い方を明文化し誰でもループ開発を始められるようにする
+- 🛠 何をする: README.md 作成、architecture.md 更新、README参照パスの整合テスト
+- ✅ 完了条件: README 存在かつ参照ツールパス実在テストが green
+
+### 手順
+1. README.md 作成（テンプレ概要・新規開始手順・ループの回し方） — 誰でもループ開発を始められるようにする  _2026-06-20T05:26:39+00:00_
+2. docs/architecture.md をテンプレ構成に更新 — 機構/状態の分離とデータフローを明文化  _2026-06-20T05:26:39+00:00_
+3. tests/test_docs_consistency.py で README 参照パスの実在を検証 — ドキュメントのドリフトを防ぐ  _2026-06-20T05:26:40+00:00_
+
+### 結果
+✅ pass — 全41テスト緑。テンプレ一式(init+skills+README)完成
+
+## loop-0007  ✅ pass
+
+- 🎯 なぜ: python3-only環境で trajectory のbannerコマンドが動くようにする
+- 🛠 何をする: render banner の python を python3 に修正し回帰テスト追加
+- ✅ 完了条件: pytest green かつ banner が python3
+
+### 手順
+1. loop_logger.render の banner を python3 に修正、回帰テスト追加 — verify-loop が指摘したcopy-paste不整合の解消  _2026-06-20T05:29:12+00:00_
+
+### 結果
+✅ pass — 全42テスト緑。verifier指摘を反映
