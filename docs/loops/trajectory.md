@@ -136,3 +136,23 @@ _自動生成: `python3 tools/loop_logger.py render`。手で編集しない（�
 
 ### 結果
 ✅ pass — E2E 2テスト+全50 passed。コピー機構が自己完結して動作
+
+## loop-0010  ✅ pass  ⏱ 51s
+
+- 🎯 なぜ: テンプレ利用者が迷わず使えるよう README の使い方を完全化する
+- 🛠 何をする: cmd/files コマンドと『完全な1ループ』実例を README に追記
+- ✅ 完了条件: pytest(docs整合) green かつ README に新コマンドと実例が載る
+
+### 手順
+1. README: ループの回し方に cmd/files を追加、完全な1ループ実例(2048)を追記 — 利用者が新コマンドと実運用の流れを迷わず使えるように  _2026-06-20T09:40:01+00:00_
+2. README: コピー後も動く保証(E2Eテスト)の項を追記 — テンプレの信頼性を明文化  _2026-06-20T09:40:02+00:00_
+
+### 検証
+- ✅ `python3 -m pytest -q` (exit 0)
+
+### 変更ファイル
+- README.md
+- docs/loops/loop-log.jsonl
+
+### 結果
+✅ pass — 全50テスト緑(docs整合含む)。READMEに新コマンド・実例・E2E保証を記載
